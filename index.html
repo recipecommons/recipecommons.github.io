@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Commons — Open recipes for everyone</title>
+  <meta name="description" content="Recipe Commons is an open initiative for documenting, sharing, and preserving recipes across cultures and languages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,300&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #faf7f2;
+      --ink: #1a1814;
+      --ink-light: #6b6560;
+      --rust: #c4622d;
+      --rust-light: #f5ede6;
+      --sage: #7a8c6e;
+      --border: #e8e2d9;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .nav-brand-icon { font-size: 1.4rem; }
+
+    .nav-brand-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--ink-light);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+      text-align: center;
+    }
+
+    .alpha-badge {
+      display: inline-block;
+      background: var(--rust-light);
+      color: var(--rust);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 99px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rust);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--ink-light);
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--rust);
+      color: white;
+      text-decoration: none;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: #a84f22; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn-secondary:hover { border-color: var(--ink-light); background: var(--white); }
+
+    /* ── Format preview ── */
+    .format-section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+
+    .format-section h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .format-section > p {
+      text-align: center;
+      color: var(--ink-light);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .format-preview {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .format-preview-header {
+      padding: 0.6rem 1rem;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-light);
+    }
+
+    .format-preview pre {
+      padding: 1.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+
+    /* ── Pillars ── */
+    .pillars {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 4rem 2rem;
+    }
+
+    .pillars-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .pillar h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pillar p {
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-light);
+    }
+
+    footer a { color: var(--ink-light); }
+    footer a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="/">
+      <span class="nav-brand-icon">🍳</span>
+      <span class="nav-brand-name">Recipe Commons</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="https://github.com/recipecommons/openrecipe-spec" target="_blank">OpenRecipe Spec</a></li>
+      <li><a href="https://github.com/recipecommons" target="_blank">GitHub</a></li>
+      <li><a href="https://editor.recipecommons.org" target="_blank">Editor</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <span class="alpha-badge">⚠ Early Alpha — work in progress</span>
+    <h1>Culinary knowledge<br>as a <em>commons</em></h1>
+    <p>Recipe Commons is an open initiative for documenting, sharing, and preserving recipes across cultures and languages — free from platforms, free from lock-in.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://editor.recipecommons.org">
+        🍳 Open the Editor
+      </a>
+      <a class="btn-secondary" href="https://github.com/recipecommons/openrecipe-spec">
+        📄 OpenRecipe Spec
+      </a>
+    </div>
+  </section>
+
+  <section class="format-section">
+    <h2>One file, any kitchen</h2>
+    <p>An OpenRecipe file is plain Markdown — readable by anyone, editable anywhere, storable in Git.</p>
+    <div class="format-preview">
+      <div class="format-preview-header">guacamole.md</div>
+      <pre>---
+title: Guacamole
+author: Recipe Commons Community
+license: CC0-1.0
+lang: en
+---
+
+# Guacamole
+
+A classic Mexican dip made from ripe avocados.
+
+*dip, vegan, gluten-free*
+**4 servings**
+
+---
+
+- *2* ripe avocados
+- *½ tsp* salt
+- *1* lime, juiced
+
+---
+
+Halve avocados and mash to your preferred texture.
+Add lime juice and salt. Serve immediately.</pre>
+    </div>
+  </section>
+
+  <section class="pillars">
+    <div class="pillars-inner">
+      <div class="pillar">
+        <h3>📄 Open format</h3>
+        <p>Plain Markdown files. No proprietary database, no vendor lock-in. Your recipes are yours forever.</p>
+      </div>
+      <div class="pillar">
+        <h3>🌍 Universal</h3>
+        <p>Any language, any unit, any ingredient. A pinch, a handful, a coffee cup — all valid.</p>
+      </div>
+      <div class="pillar">
+        <h3>⚖️ License-aware</h3>
+        <p>Each recipe book carries its own Creative Commons license. Share clearly, preserve attribution.</p>
+      </div>
+      <div class="pillar">
+        <h3>🔧 Git-friendly</h3>
+        <p>Store recipes in GitHub. Track changes, collaborate, fork someone else's cookbook.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Recipe Commons is open source and dedicated to the public domain under
+      <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank">CC0 1.0</a>.
+      &nbsp;·&nbsp;
+      <a href="https://github.com/recipecommons" target="_blank">GitHub</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:hello@recipecommons.org">hello@recipecommons.org</a>
+    </p>
+  </footer>
+
+</body>
+</html>
